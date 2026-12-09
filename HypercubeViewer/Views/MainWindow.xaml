@@ -1,0 +1,29 @@
+<Window x:Class="HypercubeViewer.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="次元をひとつ増やす" Width="1280" Height="600"
+        FontFamily="{StaticResource UiFont}" Background="White">
+
+    <Window.Resources>
+        <ResourceDictionary Source="StepTemplates.xaml"/>
+    </Window.Resources>
+
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,8,8">
+            <TextBlock Text="次元をひとつ増やす手順は、いつも同じ"
+                       FontSize="22" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,24,0"/>
+            <Button Content="0から順に伸ばす" Command="{Binding SweepCommand}" Padding="12,4" Margin="0,0,8,0"/>
+            <Button Content="すべて 0" Command="{Binding CollapseAllCommand}" Padding="12,4" Margin="0,0,8,0"/>
+            <Button Content="すべて 1" Command="{Binding ExpandAllCommand}" Padding="12,4"/>
+        </StackPanel>
+
+        <!-- StepViewModel の見た目は StepTemplates.xaml の DataTemplate が決める -->
+        <ItemsControl ItemsSource="{Binding Steps}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+    </DockPanel>
+</Window>

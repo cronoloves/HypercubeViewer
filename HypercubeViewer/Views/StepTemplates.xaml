@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:HypercubeViewer.ViewModels"
+                    xmlns:r="clr-namespace:HypercubeViewer.Rendering">
+
+    <DataTemplate DataType="{x:Type vm:StepViewModel}">
+        <Border Margin="8" BorderBrush="#D5DDE6" BorderThickness="1" Background="White">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- 描画は再利用コントロールに任せ、値はバインドで渡すだけ -->
+                <r:HypercubeView Dimension="{Binding Dimension}"
+                                 Shift="{Binding Shift}"
+                                 ShowCoordinates="{Binding ShowCoordinates}"
+                                 MinHeight="220" ClipToBounds="True"/>
+
+                <StackPanel Grid.Row="1" Margin="14,10,14,14">
+                    <TextBlock Text="{Binding Header}" FontSize="18" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap"
+                               Foreground="#5B6270" Margin="0,6,0,10"/>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" Text="ずらす量"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding ShiftText}"
+                                   Width="40" TextAlignment="Right" VerticalAlignment="Center"/>
+                        <Slider Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.1"
+                                Value="{Binding Shift}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>
