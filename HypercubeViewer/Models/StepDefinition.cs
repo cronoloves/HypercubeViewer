@@ -1,9 +1,20 @@
 namespace HypercubeViewer.Models;
 
+/// <summary>
+/// カード1枚の定義。
+/// </summary>
+/// <param name="Dimension">描く立方体の次元</param>
+/// <param name="Title">見出し（例: 点 → 線分）</param>
+/// <param name="Description">説明文</param>
+/// <param name="ShowCoordinates">頂点に座標の文字を付けるか</param>
 public sealed record StepDefinition(int Dimension, string Title, string Description, bool ShowCoordinates);
 
+/// <summary>
+/// 画面に並べるカードの定義集。5次元のカードを足すならここに1行足す。
+/// </summary>
 public static class StepCatalog
 {
+    /// <summary>1D〜4D の4枚</summary>
     public static IReadOnlyList<StepDefinition> Default { get; } =
     [
         new(1, "点 → 線分",
